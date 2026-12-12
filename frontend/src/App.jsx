@@ -1,7 +1,10 @@
 
-import './App.css'
+import './App.css';
+import { BrowserRouter, Routes, Route, Link } from 'react-router-dom';
+import Prediction from './Prediction.jsx';
 
-function App() {
+// Home Page
+function Home() {
   return (
     <div className="website">
 
@@ -17,13 +20,15 @@ function App() {
           <a href="#features">Features</a>
           <a href="#technology">Technology</a>
           <a href="#about">About</a>
-          <a href="#results" className="nav-button">Explore Project</a>
+          <Link to="/predict">Crop Prediction</Link>
+          <Link to="/predict" className="nav-button">
+            Explore Project
+          </Link>
         </div>
       </nav>
 
       {/* Hero Section */}
       <section className="hero-section" id="home">
-
         <div className="hero-content">
           <p className="tagline">
             INTELLIGENT AGRICULTURE • DATA-DRIVEN DECISIONS
@@ -46,7 +51,6 @@ function App() {
             <a href="#technology" className="primary-button">
               Discover Our Technology →
             </a>
-
             <a href="#about" className="secondary-button">
               Learn More
             </a>
@@ -84,12 +88,11 @@ function App() {
             </div>
           </div>
         </div>
-
       </section>
 
       {/* Introduction Section */}
       <section className="intro-section">
-        <p className="section-tag">THE IDEA BEHIND CROPCWISE</p>
+        <p className="section-tag">THE IDEA BEHIND CROPWISE</p>
 
         <h2>
           Turning Agricultural Data Into
@@ -107,7 +110,6 @@ function App() {
 
       {/* Features Section */}
       <section className="features-section" id="features">
-
         <div className="section-heading">
           <p className="section-tag">CORE CAPABILITIES</p>
           <h2>Designed for Smarter Crop Selection</h2>
@@ -118,7 +120,6 @@ function App() {
         </div>
 
         <div className="feature-cards">
-
           <div className="feature-card">
             <div className="feature-icon">🌱</div>
             <h3>Intelligent Crop Prediction</h3>
@@ -178,13 +179,11 @@ function App() {
               accessible through a user-friendly platform.
             </p>
           </div>
-
         </div>
       </section>
 
       {/* Technology Section */}
       <section className="technology-section" id="technology">
-
         <div className="section-heading">
           <p className="section-tag">OUR MACHINE LEARNING WORKFLOW</p>
           <h2>From Raw Data to Predictive Intelligence</h2>
@@ -195,7 +194,6 @@ function App() {
         </div>
 
         <div className="workflow">
-
           <div className="workflow-card">
             <span>01</span>
             <h3>Data Understanding</h3>
@@ -241,13 +239,11 @@ function App() {
               for reuse in the prediction application.
             </p>
           </div>
-
         </div>
       </section>
 
       {/* Results Section */}
       <section className="results-section" id="results">
-
         <div className="section-heading">
           <p className="section-tag">MODEL PERFORMANCE</p>
           <h2>Evaluating the Algorithms</h2>
@@ -258,7 +254,6 @@ function App() {
         </div>
 
         <div className="results-table">
-
           <div className="result-row result-header">
             <span>Algorithm</span>
             <span>Test Accuracy</span>
@@ -283,7 +278,6 @@ function App() {
             <span>Random Forest</span>
             <strong>99.55% 🏆</strong>
           </div>
-
         </div>
 
         <p className="result-note">
@@ -292,12 +286,10 @@ function App() {
           a guarantee of prediction accuracy under real-world
           farming conditions.
         </p>
-
       </section>
 
       {/* Technology Stack */}
       <section className="stack-section">
-
         <div className="section-heading">
           <p className="section-tag">TECHNOLOGY STACK</p>
           <h2>Built With Modern Technologies</h2>
@@ -319,12 +311,10 @@ function App() {
           machine learning workflow. React and FastAPI are the
           planned technologies for the web application.
         </p>
-
       </section>
 
       {/* About Section */}
       <section className="about-section" id="about">
-
         <div>
           <p className="section-tag">ABOUT THE PROJECT</p>
           <h2>Technology With an Agricultural Purpose</h2>
@@ -354,15 +344,16 @@ function App() {
           </p>
           <span>🌾</span>
         </div>
-
       </section>
 
       {/* Footer */}
       <footer>
         <div className="footer-logo">🌱 CropWise</div>
+
         <p>
           Machine Learning Based Crop Recommendation System
         </p>
+
         <p className="copyright">
           © 2026 CropWise. Built as an educational machine
           learning project.
@@ -370,7 +361,19 @@ function App() {
       </footer>
 
     </div>
-  )
+  );
 }
 
-export default App
+// Main Application with Routing
+function App() {
+  return (
+    <BrowserRouter>
+      <Routes>
+        <Route path="/" element={<Home />} />
+        <Route path="/predict" element={<Prediction />} />
+      </Routes>
+    </BrowserRouter>
+  );
+}
+
+export default App;
